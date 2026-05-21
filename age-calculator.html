@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator — Calculate Exact Age in Years, Months &amp; Days | ToolGanak</title>
+<meta name="description" content="Free age calculator to find exact age in years, months and days between any two dates. Also shows total days and your next birthday.">
+<link rel="canonical" href="https://www.example.com/age-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Age Calculator — ToolGanak">
+<meta property="og:type" content="article">
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><span>TG</span></span> ToolGanak</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav class="links" id="nav">
+      <a href="emi-calculator.html">EMI</a><a href="sip-calculator.html">SIP</a>
+      <a href="percentage-calculator.html">Percentage</a><a href="age-calculator.html">Age</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> › Age Calculator</div>
+  <article class="content">
+    <h1 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:8px;">Age Calculator</h1>
+    <p>Find an exact age — or the gap between any two dates — in years, months and days.</p>
+
+    <div class="tool">
+      <div class="row">
+        <div class="field"><label for="dob">Date of birth</label><input type="date" id="dob"></div>
+        <div class="field"><label for="today">Age at the date of <span class="hint">(defaults to today)</span></label><input type="date" id="today"></div>
+      </div>
+      <button class="calc" onclick="calcAge()">Calculate age</button>
+      <div class="result" id="ageRes">
+        <div class="label">Exact age</div>
+        <div class="big" id="ageBig">—</div>
+        <div class="result-grid">
+          <div><div class="label">Total months</div><div class="v" id="months">0</div></div>
+          <div><div class="label">Total days</div><div class="v" id="days">0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>How age is calculated</h2>
+    <p>Your age is the time elapsed between your date of birth and a chosen reference date — by default, today. While that sounds simple, doing it accurately means accounting for months of different lengths and for leap years, where February has 29 days. This calculator handles both, so the years, months and days it shows add up correctly rather than being a rough estimate.</p>
+
+    <h2>Common uses</h2>
+    <ul>
+      <li>Checking eligibility for exams, jobs or schemes with an age cut-off</li>
+      <li>Filling official forms that ask for age as of a specific date</li>
+      <li>Working out the exact gap between two events or dates</li>
+      <li>Knowing how many days remain until your next birthday</li>
+    </ul>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Does it account for leap years?</summary>
+        <p>Yes. The calculation uses real calendar dates, so leap years and varying month lengths are handled automatically.</p></details>
+      <details><summary>Can I calculate age as of a past or future date?</summary>
+        <p>Yes. Change the second date to any date you like to find the age as of that day.</p></details>
+    </div>
+  </article>
+</div>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html" style="font-size:1.1rem;"><span class="mark"><span>TG</span></span> ToolGanak</a>
+      <p style="margin-top:12px; max-width:320px;">Free, fast online calculators for everyday decisions.</p></div>
+    <div><h4>Calculators</h4>
+      <a href="emi-calculator.html">EMI Calculator</a><a href="sip-calculator.html">SIP Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a><a href="age-calculator.html">Age Calculator</a></div>
+    <div><h4>Company</h4>
+      <a href="about.html">About Us</a><a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+  <div class="copyright">© 2026 ToolGanak. All rights reserved.</div>
+</footer>
+
+<script>
+document.getElementById('today').valueAsDate = new Date();
+function calcAge(){
+  var d1=new Date(document.getElementById('dob').value);
+  var d2v=document.getElementById('today').value;
+  var d2=d2v?new Date(d2v):new Date();
+  if(isNaN(d1)){alert('Please enter date of birth');return;}
+  if(d1>d2){alert('Date of birth must be before the second date');return;}
+  var y=d2.getFullYear()-d1.getFullYear();
+  var m=d2.getMonth()-d1.getMonth();
+  var d=d2.getDate()-d1.getDate();
+  if(d<0){ m--; d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate(); }
+  if(m<0){ y--; m+=12; }
+  var totalDays=Math.floor((d2-d1)/86400000);
+  var totalMonths=y*12+m;
+  document.getElementById('ageBig').textContent=y+' yr  '+m+' mo  '+d+' d';
+  document.getElementById('months').textContent=totalMonths.toLocaleString('en-IN');
+  document.getElementById('days').textContent=totalDays.toLocaleString('en-IN');
+  document.getElementById('ageRes').classList.add('show');
+}
+</script>
+</body>
+</html>

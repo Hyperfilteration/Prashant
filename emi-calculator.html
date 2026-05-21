@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI Calculator — Calculate Loan EMI, Interest &amp; Total Payment | ToolGanak</title>
+<meta name="description" content="Free EMI calculator to find the monthly instalment on home, car and personal loans. Enter loan amount, interest rate and tenure to see EMI, total interest and total payment instantly.">
+<link rel="canonical" href="https://www.example.com/emi-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="EMI Calculator — ToolGanak">
+<meta property="og:description" content="Calculate your loan EMI, total interest and total repayment in seconds.">
+<meta property="og:type" content="article">
+
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is EMI?","acceptedAnswer":{"@type":"Answer","text":"EMI stands for Equated Monthly Instalment — a fixed payment a borrower makes to a lender each month, covering both principal and interest, until the loan is fully repaid."}},
+{"@type":"Question","name":"How is EMI calculated?","acceptedAnswer":{"@type":"Answer","text":"EMI is calculated using the formula EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is the principal, r is the monthly interest rate and n is the number of months."}},
+{"@type":"Question","name":"Does a longer tenure reduce EMI?","acceptedAnswer":{"@type":"Answer","text":"Yes. A longer tenure lowers the monthly EMI, but you end up paying more total interest over the life of the loan."}}]}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><span>TG</span></span> ToolGanak</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav class="links" id="nav">
+      <a href="emi-calculator.html">EMI</a>
+      <a href="sip-calculator.html">SIP</a>
+      <a href="percentage-calculator.html">Percentage</a>
+      <a href="age-calculator.html">Age</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> › EMI Calculator</div>
+
+  <article class="content">
+    <h1 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:8px;">EMI Calculator</h1>
+    <p>Estimate the monthly instalment for any loan. Enter the amount, annual interest rate and tenure to instantly see your EMI, the total interest you will pay, and the total amount payable.</p>
+
+    <div class="tool">
+      <div class="row">
+        <div class="field">
+          <label for="amount">Loan amount (₹)</label>
+          <input type="number" id="amount" value="2500000" min="1000" step="1000">
+        </div>
+        <div class="field">
+          <label for="rate">Interest rate (% per year)</label>
+          <input type="number" id="rate" value="8.5" min="0.1" step="0.1">
+        </div>
+      </div>
+      <div class="field">
+        <label for="years">Loan tenure: <span id="yrLabel">20</span> years</label>
+        <input type="range" id="years" min="1" max="30" value="20" oninput="document.getElementById('yrLabel').textContent=this.value">
+      </div>
+      <button class="calc" onclick="calcEMI()">Calculate EMI</button>
+
+      <div class="result" id="emiResult">
+        <div class="label">Monthly EMI</div>
+        <div class="big" id="emiVal">₹0</div>
+        <div class="result-grid">
+          <div><div class="label">Principal</div><div class="v" id="prinVal">₹0</div></div>
+          <div><div class="label">Total interest</div><div class="v" id="intVal">₹0</div></div>
+          <div><div class="label">Total payment</div><div class="v" id="totVal">₹0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">⚠️ This EMI calculator gives an estimate for planning purposes. Actual EMIs may vary based on processing fees, the exact compounding method used by your lender, and changes in floating interest rates. Always confirm figures with your bank before deciding.</div>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>What is an EMI?</h2>
+    <p>EMI stands for <strong>Equated Monthly Instalment</strong>. It is the fixed amount you pay your lender every month until a loan is fully repaid. Each EMI is made up of two parts — a portion that goes towards repaying the original amount you borrowed (the principal) and a portion that pays the interest charged on the outstanding balance.</p>
+    <p>In the early months of a loan, a larger share of each EMI goes towards interest. As the outstanding principal shrinks, more of every instalment starts going towards the principal. By the final months, you are paying off mostly principal. This shifting split is called the <em>amortisation schedule</em>.</p>
+
+    <h2>How is EMI calculated?</h2>
+    <p>EMI is worked out using a standard reducing-balance formula:</p>
+    <p style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; font-family:monospace;">EMI = P × r × (1 + r)<sup>n</sup> ÷ [ (1 + r)<sup>n</sup> − 1 ]</p>
+    <ul>
+      <li><strong>P</strong> — the principal (loan amount)</li>
+      <li><strong>r</strong> — the monthly interest rate, i.e. the annual rate divided by 12 and then by 100</li>
+      <li><strong>n</strong> — the total number of monthly instalments (years × 12)</li>
+    </ul>
+    <p>For example, on a ₹25,00,000 home loan at 8.5% for 20 years, the monthly rate is 8.5 ÷ 12 ÷ 100 = 0.00708, and n is 240 months. Plugging these into the formula gives the EMI shown by the calculator above.</p>
+
+    <h2>How loan tenure affects your EMI</h2>
+    <p>One of the most useful things this calculator shows is the trade-off between tenure and total cost. A longer tenure spreads repayment over more months, so each EMI is smaller and easier on your monthly budget — but you pay interest for longer, so the total interest climbs. A shorter tenure raises the monthly EMI but can save you a large amount in total interest.</p>
+    <table class="data">
+      <tr><th>Tenure</th><th>Monthly EMI (approx)</th><th>Total interest (approx)</th></tr>
+      <tr><td>10 years</td><td>Higher</td><td>Lowest</td></tr>
+      <tr><td>20 years</td><td>Moderate</td><td>Moderate</td></tr>
+      <tr><td>30 years</td><td>Lowest</td><td>Highest</td></tr>
+    </table>
+    <p>Try changing the tenure slider above and watch how the total interest figure moves. It is often eye-opening to see how much a few extra years really costs.</p>
+
+    <h2>Tips to reduce your EMI burden</h2>
+    <ol>
+      <li><strong>Make a larger down payment.</strong> Borrowing less directly lowers both your EMI and total interest.</li>
+      <li><strong>Compare interest rates.</strong> Even a 0.5% difference adds up to a substantial amount over a long tenure.</li>
+      <li><strong>Consider part-prepayment.</strong> Putting a bonus or windfall towards the principal shortens the loan and cuts interest.</li>
+      <li><strong>Choose tenure carefully.</strong> Pick the shortest tenure whose EMI still fits comfortably within your budget.</li>
+    </ol>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is the EMI fixed for the whole loan?</summary>
+        <p>For a fixed-rate loan, yes — the EMI stays the same throughout. For a floating-rate loan, the EMI (or the tenure) can change whenever your lender revises the interest rate.</p></details>
+      <details><summary>Does this calculator include processing fees?</summary>
+        <p>No. It calculates EMI on the principal and interest only. Processing fees, insurance and other charges are separate and vary by lender.</p></details>
+      <details><summary>Can I trust the result for my actual loan?</summary>
+        <p>The maths follows the standard reducing-balance method most banks use, so it is a close estimate. Always confirm the exact figure with your lender before signing.</p></details>
+      <details><summary>What is a good EMI-to-income ratio?</summary>
+        <p>As a general rule, lenders prefer your total EMIs to stay under about 40–50% of your monthly take-home income, though this varies by lender and loan type.</p></details>
+    </div>
+  </article>
+</div>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="index.html" style="font-size:1.1rem;"><span class="mark"><span>TG</span></span> ToolGanak</a>
+      <p style="margin-top:12px; max-width:320px;">Free, fast and ad-supported online calculators for everyday financial and daily-life decisions.</p>
+    </div>
+    <div><h4>Calculators</h4>
+      <a href="emi-calculator.html">EMI Calculator</a>
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="age-calculator.html">Age Calculator</a>
+    </div>
+    <div><h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 ToolGanak. All rights reserved. Results are estimates for informational purposes only.</div>
+</footer>
+
+<script>
+function fmt(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function calcEMI(){
+  var P = parseFloat(document.getElementById('amount').value);
+  var annual = parseFloat(document.getElementById('rate').value);
+  var years = parseFloat(document.getElementById('years').value);
+  if(!P || !annual || !years){ alert('Please fill all fields'); return; }
+  var r = annual/12/100;
+  var n = years*12;
+  var emi = P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var total = emi*n;
+  var interest = total - P;
+  document.getElementById('emiVal').textContent = fmt(emi);
+  document.getElementById('prinVal').textContent = fmt(P);
+  document.getElementById('intVal').textContent = fmt(interest);
+  document.getElementById('totVal').textContent = fmt(total);
+  document.getElementById('emiResult').classList.add('show');
+}
+calcEMI();
+</script>
+</body>
+</html>

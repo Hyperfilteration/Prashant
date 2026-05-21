@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP Calculator — Estimate Mutual Fund SIP Returns | ToolGanak</title>
+<meta name="description" content="Free SIP calculator to estimate the future value of your monthly mutual fund investment. Enter monthly amount, expected return and duration to see maturity value and total gains.">
+<link rel="canonical" href="https://www.example.com/sip-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="SIP Calculator — ToolGanak">
+<meta property="og:type" content="article">
+
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a SIP?","acceptedAnswer":{"@type":"Answer","text":"A SIP (Systematic Investment Plan) is a way of investing a fixed amount in a mutual fund at regular intervals, usually monthly, instead of investing a lump sum at once."}},
+{"@type":"Question","name":"How are SIP returns calculated?","acceptedAnswer":{"@type":"Answer","text":"SIP returns are estimated using the future value of an annuity formula, which compounds each monthly contribution at the expected periodic rate of return over the investment period."}}]}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><span>TG</span></span> ToolGanak</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav class="links" id="nav">
+      <a href="emi-calculator.html">EMI</a><a href="sip-calculator.html">SIP</a>
+      <a href="percentage-calculator.html">Percentage</a><a href="age-calculator.html">Age</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> › SIP Calculator</div>
+  <article class="content">
+    <h1 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:8px;">SIP Calculator</h1>
+    <p>See how a regular monthly investment in a mutual fund could grow over time. Enter your monthly amount, the return you expect, and how long you plan to invest.</p>
+
+    <div class="tool">
+      <div class="row">
+        <div class="field"><label for="monthly">Monthly investment (₹)</label>
+          <input type="number" id="monthly" value="5000" min="100" step="100"></div>
+        <div class="field"><label for="ret">Expected return (% per year)</label>
+          <input type="number" id="ret" value="12" min="1" step="0.5"></div>
+      </div>
+      <div class="field"><label for="dur">Investment period: <span id="durLabel">15</span> years</label>
+        <input type="range" id="dur" min="1" max="40" value="15" oninput="document.getElementById('durLabel').textContent=this.value"></div>
+      <button class="calc" onclick="calcSIP()">Calculate returns</button>
+
+      <div class="result" id="sipResult">
+        <div class="label">Estimated maturity value</div>
+        <div class="big" id="matVal">₹0</div>
+        <div class="result-grid">
+          <div><div class="label">Total invested</div><div class="v" id="investVal">₹0</div></div>
+          <div><div class="label">Estimated gains</div><div class="v" id="gainVal">₹0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">⚠️ Mutual fund investments are subject to market risks. This calculator uses a fixed assumed return to illustrate compounding — actual returns are not guaranteed and will vary. This is not investment advice. Read all scheme-related documents carefully.</div>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>What is a SIP?</h2>
+    <p>A <strong>Systematic Investment Plan (SIP)</strong> is a method of investing a fixed sum into a mutual fund at regular intervals — most commonly every month. Instead of trying to time the market with one big lump sum, you contribute steadily, which spreads your purchase across high and low market levels. This is known as <em>rupee-cost averaging</em>.</p>
+
+    <h2>The power of compounding</h2>
+    <p>The reason SIPs are so popular is compounding. Each contribution earns returns, and those returns then earn returns of their own. Over long periods this snowball effect can turn modest monthly amounts into a substantial corpus. The earlier you start, the more dramatic the effect — which is why even a small SIP started in your twenties can outperform a larger one started later.</p>
+
+    <h2>How the calculation works</h2>
+    <p>The maturity value is estimated using the future value of a series of regular investments:</p>
+    <p style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; font-family:monospace;">FV = P × [ (1 + i)<sup>n</sup> − 1 ] ÷ i × (1 + i)</p>
+    <ul>
+      <li><strong>P</strong> — your monthly investment</li>
+      <li><strong>i</strong> — the monthly rate of return (annual ÷ 12 ÷ 100)</li>
+      <li><strong>n</strong> — the total number of monthly contributions</li>
+    </ul>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is the return shown guaranteed?</summary>
+        <p>No. Mutual fund returns depend on market performance and cannot be guaranteed. The calculator simply shows what would happen at a steady assumed rate.</p></details>
+      <details><summary>What return rate should I assume?</summary>
+        <p>Many people use a conservative long-term estimate for equity funds, but past performance does not predict the future. Use a rate you are comfortable with and treat the output as an illustration.</p></details>
+      <details><summary>Can I increase my SIP later?</summary>
+        <p>Yes. Many investors raise their SIP amount each year as income grows — a strategy known as a step-up or top-up SIP.</p></details>
+    </div>
+  </article>
+</div>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html" style="font-size:1.1rem;"><span class="mark"><span>TG</span></span> ToolGanak</a>
+      <p style="margin-top:12px; max-width:320px;">Free, fast and ad-supported online calculators for everyday decisions.</p></div>
+    <div><h4>Calculators</h4>
+      <a href="emi-calculator.html">EMI Calculator</a><a href="sip-calculator.html">SIP Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a><a href="age-calculator.html">Age Calculator</a></div>
+    <div><h4>Company</h4>
+      <a href="about.html">About Us</a><a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+  <div class="copyright">© 2026 ToolGanak. All rights reserved.</div>
+</footer>
+
+<script>
+function fmt(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function calcSIP(){
+  var P=parseFloat(document.getElementById('monthly').value);
+  var annual=parseFloat(document.getElementById('ret').value);
+  var years=parseFloat(document.getElementById('dur').value);
+  if(!P||!annual||!years){alert('Please fill all fields');return;}
+  var i=annual/12/100, n=years*12;
+  var fv=P*((Math.pow(1+i,n)-1)/i)*(1+i);
+  var invested=P*n;
+  document.getElementById('matVal').textContent=fmt(fv);
+  document.getElementById('investVal').textContent=fmt(invested);
+  document.getElementById('gainVal').textContent=fmt(fv-invested);
+  document.getElementById('sipResult').classList.add('show');
+}
+calcSIP();
+</script>
+</body>
+</html>

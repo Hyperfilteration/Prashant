@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator — Find Percentages, Increase &amp; Decrease | ToolGanak</title>
+<meta name="description" content="Free percentage calculator. Find what percent of a number, percentage change, increase and decrease quickly and accurately with worked examples.">
+<link rel="canonical" href="https://www.example.com/percentage-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Percentage Calculator — ToolGanak">
+<meta property="og:type" content="article">
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><span>TG</span></span> ToolGanak</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav class="links" id="nav">
+      <a href="emi-calculator.html">EMI</a><a href="sip-calculator.html">SIP</a>
+      <a href="percentage-calculator.html">Percentage</a><a href="age-calculator.html">Age</a>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> › Percentage Calculator</div>
+  <article class="content">
+    <h1 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:8px;">Percentage Calculator</h1>
+    <p>Three of the most common percentage questions, solved instantly.</p>
+
+    <div class="tool">
+      <h3 style="margin-bottom:14px;">What is X% of Y?</h3>
+      <div class="row">
+        <div class="field"><label>Percent (%)</label><input type="number" id="p1a" value="15"></div>
+        <div class="field"><label>Of value</label><input type="number" id="p1b" value="2400"></div>
+      </div>
+      <button class="calc" onclick="m1()">Calculate</button>
+      <div class="result" id="r1"><div class="label">Result</div><div class="big" id="r1v">0</div></div>
+    </div>
+
+    <div class="tool">
+      <h3 style="margin-bottom:14px;">X is what percent of Y?</h3>
+      <div class="row">
+        <div class="field"><label>Value</label><input type="number" id="p2a" value="45"></div>
+        <div class="field"><label>Of total</label><input type="number" id="p2b" value="180"></div>
+      </div>
+      <button class="calc" onclick="m2()">Calculate</button>
+      <div class="result" id="r2"><div class="label">Result</div><div class="big" id="r2v">0</div></div>
+    </div>
+
+    <div class="tool">
+      <h3 style="margin-bottom:14px;">Percentage increase / decrease</h3>
+      <div class="row">
+        <div class="field"><label>From (old value)</label><input type="number" id="p3a" value="500"></div>
+        <div class="field"><label>To (new value)</label><input type="number" id="p3b" value="650"></div>
+      </div>
+      <button class="calc" onclick="m3()">Calculate</button>
+      <div class="result" id="r3"><div class="label">Change</div><div class="big" id="r3v">0</div></div>
+    </div>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>How to calculate a percentage</h2>
+    <p>A percentage is simply a number expressed as a fraction of 100. The word itself comes from the Latin <em>per centum</em>, meaning "per hundred". To find a percentage of a number, convert the percent to a decimal (divide by 100) and multiply.</p>
+    <h3>Example 1 — finding a percentage</h3>
+    <p>To find 15% of 2,400: convert 15% to 0.15, then multiply 0.15 × 2,400 = 360. So 15% of 2,400 is 360.</p>
+    <h3>Example 2 — what percent one number is of another</h3>
+    <p>To find what percent 45 is of 180: divide 45 ÷ 180 = 0.25, then multiply by 100 to get 25%.</p>
+    <h3>Example 3 — percentage change</h3>
+    <p>If a price rises from 500 to 650, the change is 150. Divide the change by the original value (150 ÷ 500 = 0.30) and multiply by 100 to get a 30% increase. The same method gives a decrease when the new value is lower.</p>
+
+    <h2>Where percentages are used every day</h2>
+    <ul>
+      <li>Discounts and sale prices while shopping</li>
+      <li>Exam marks and grade calculations</li>
+      <li>Interest rates on loans and savings</li>
+      <li>Tips, taxes and service charges</li>
+      <li>Tracking growth or decline in any figure over time</li>
+    </ul>
+
+    <div class="ad-slot">Advertisement</div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>How do I convert a fraction to a percentage?</summary>
+        <p>Divide the top number by the bottom number, then multiply by 100. For example, 3 ÷ 4 = 0.75, which is 75%.</p></details>
+      <details><summary>What is the difference between percentage and percentage points?</summary>
+        <p>A percentage point is the arithmetic difference between two percentages. Moving from 10% to 12% is a rise of 2 percentage points, but a 20% increase in relative terms.</p></details>
+    </div>
+  </article>
+</div>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div><a class="brand" href="index.html" style="font-size:1.1rem;"><span class="mark"><span>TG</span></span> ToolGanak</a>
+      <p style="margin-top:12px; max-width:320px;">Free, fast online calculators for everyday decisions.</p></div>
+    <div><h4>Calculators</h4>
+      <a href="emi-calculator.html">EMI Calculator</a><a href="sip-calculator.html">SIP Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a><a href="age-calculator.html">Age Calculator</a></div>
+    <div><h4>Company</h4>
+      <a href="about.html">About Us</a><a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+  <div class="copyright">© 2026 ToolGanak. All rights reserved.</div>
+</footer>
+
+<script>
+function show(id){document.getElementById(id).classList.add('show');}
+function m1(){var a=+p1a.value,b=+p1b.value;r1v.textContent=(a/100*b).toLocaleString('en-IN');show('r1');}
+function m2(){var a=+p2a.value,b=+p2b.value;r2v.textContent=(b?((a/b*100).toFixed(2)+'%'):'—');show('r2');}
+function m3(){var a=+p3a.value,b=+p3b.value;var c=a?((b-a)/a*100):0;r3v.textContent=(c>=0?'+':'')+c.toFixed(2)+'%';show('r3');}
+m1();m2();m3();
+</script>
+</body>
+</html>
